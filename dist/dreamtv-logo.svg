@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 70" width="240" height="70">
+  <defs>
+    <style>
+      .brand-bold { font-family: 'Plus Jakarta Sans', 'Arial Black', Arial, sans-serif; font-weight: 900; }
+    </style>
+  </defs>
+  <!-- Stylized Red Arcs above "eam" -->
+  <g fill="#e11d48">
+    <path d="M 82 22 Q 135 4 176 24 Q 130 11 82 22 Z" />
+    <path d="M 98 17 Q 140 3 170 19 Q 136 9 98 17 Z" />
+    <path d="M 115 13 Q 146 3 166 14 Q 142 8 115 13 Z" />
+  </g>
+  <!-- Brand Text: DreamTV -->
+  <text x="8" y="58" class="brand-bold" font-size="44" letter-spacing="-1.5" fill="#000000">Dream<tspan font-size="44" font-weight="900" fill="#000000">TV</tspan></text>
+</svg>

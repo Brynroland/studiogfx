@@ -1,0 +1,104 @@
+{
+  "name": "studio-gfx",
+  "private": true,
+  "version": "0.0.5",
+  "description": "Studio GFX broadcast graphics and playout application",
+  "author": "Brynetic",
+  "type": "module",
+  "main": "electron-dist/main.cjs",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --format=cjs --external:electron --outfile=electron-dist/main.cjs && esbuild electron/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=electron-dist/preload.cjs && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=electron-dist/server.mjs",
+    "build:electron:designer": "npm run build:electron && esbuild electron/main.ts --bundle --platform=node --format=cjs --external:electron --define:DESIGNER_BUILD=true --outfile=electron-dist/designer-main.cjs",
+    "build:electron:studio": "npm run build:electron && esbuild electron/main.ts --bundle --platform=node --format=cjs --external:electron --define:STUDIO_BUILD=true --outfile=electron-dist/studio-main.cjs",
+    "electron:dev": "npm run build:electron && node scripts/run-electron.cjs",
+    "electron:build:win": "npm run build && npm run build:electron && electron-builder --win nsis --config electron-builder.single.json",
+    "electron:build:win:designer": "npm run build && npm run build:electron:designer && electron-builder --win nsis --config electron-builder.single.json",
+    "electron:build:win:studio": "npm run build && npm run build:electron:studio && electron-builder --win nsis --config electron-builder.single.json",
+    "electron:update-package:win": "npm run electron:build:win && powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/create-update-package.ps1 -Variant standard",
+    "electron:update-package:win:designer": "npm run electron:build:win:designer && powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/create-update-package.ps1 -Variant designer",
+    "electron:update-package:win:studio": "npm run electron:build:win:studio && powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/create-update-package.ps1 -Variant studio",
+    "electron:build:mac": "electron-builder --mac",
+    "electron:build:linux": "electron-builder --linux",
+    "gyp:rebuild": "node-gyp rebuild --directory=electron/native",
+    "build": "vite build",
+    "start": "node server.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.8",
+    "express": "^4.21.2",
+    "ws": "^8.21.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@google/genai": "^2.28.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^6.1.2",
+    "ag-psd": "^31.0.3",
+    "autoprefixer": "^10.4.21",
+    "electron": "^37.10.3",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.0",
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.55.0",
+    "motion": "^14.1.0",
+    "pixi.js": "^8.22.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  },
+  "build": {
+    "appId": "com.brynetic.studiogfx",
+    "productName": "Studio GFX",
+    "executableName": "StudioGFX",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "!dist/win-unpacked/**",
+      "!dist/*.exe",
+      "!dist/*.blockmap",
+      "!dist/*.7z",
+      "electron-dist/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "build/Release/*.node"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/update-helper.ps1",
+        "to": "update-helper.ps1"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Studio-GFX-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Studio GFX"
+    }
+  }
+}

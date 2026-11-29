@@ -1,0 +1,45 @@
+{
+  "appId": "com.brynetic.studiogfx.studio",
+  "productName": "Studio GFX Studio",
+  "executableName": "StudioGFXStudio",
+  "asar": true,
+  "electronDist": "node_modules/electron/dist",
+  "directories": {
+    "output": "release-studio"
+  },
+  "files": [
+    "dist/**",
+    "!dist/win-unpacked/**",
+    "!dist/*.exe",
+    "!dist/*.blockmap",
+    "!dist/*.7z",
+    "electron-dist/**",
+    "package.json"
+  ],
+  "asarUnpack": [
+    "build/Release/*.node"
+  ],
+  "extraResources": [
+    {
+      "from": "electron/update-helper.ps1",
+      "to": "update-helper.ps1"
+    }
+  ],
+  "extraMetadata": {
+    "main": "electron-dist/studio-main.cjs"
+  },
+  "win": {
+    "icon": "assets/installer-logo.ico",
+    "target": ["nsis"],
+    "artifactName": "Studio-GFX-Studio-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "installerIcon": "assets/installer-logo.ico",
+    "uninstallerIcon": "assets/installer-logo.ico",
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Studio GFX Studio"
+  }
+}

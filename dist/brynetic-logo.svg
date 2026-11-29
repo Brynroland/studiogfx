@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="boltGradMain" x1="40" y1="220" x2="200" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="45%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <linearGradient id="boltGradRight" x1="90" y1="230" x2="215" y2="65" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#f97316" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Subtle White Geometric 'B' Monogram Frame -->
+  <path
+    d="M52 28 H148 C184 28 208 48 208 79 C208 101 194 117 174 123 C199 129 216 148 216 175 C216 209 190 228 150 228 H52 V28 Z"
+    stroke="#ffffff"
+    stroke-opacity="0.88"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M84 58 H140 C161 58 175 68 175 84 C175 100 161 110 140 110 H84 V58 Z"
+    stroke="#ffffff"
+    stroke-opacity="0.55"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M84 142 H144 C167 142 182 153 182 171 C182 189 167 200 144 200 H84 V142 Z"
+    stroke="#ffffff"
+    stroke-opacity="0.55"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Dynamic Faceted Lightning Bolt -->
+  <g filter="url(#glow)">
+    <!-- Left / Upper Main Bolt Facet -->
+    <polygon
+      points="178,12 56,136 106,136 62,244 204,98 144,98"
+      fill="url(#boltGradMain)"
+    />
+    <!-- Right / Lower Highlight Facet for 3D Crease -->
+    <polygon
+      points="178,12 114,116 144,98 204,98 62,244 124,136 106,136"
+      fill="url(#boltGradRight)"
+      opacity="0.92"
+    />
+  </g>
+</svg>

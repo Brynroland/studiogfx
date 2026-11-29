@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 109" width="537" height="109">
+  <!-- Left White Box (DreamTV Logo Container) matching uploaded 11111.png -->
+  <path
+    d="M 12 0 H 244 Q 247 0 247 3 V 106 Q 247 109 244 109 H 12 Q 0 109 0 97 V 12 Q 0 0 12 0 Z"
+    fill="#ffffff"
+  />
+  <!-- Right Deep Royal Blue Box (City, Time & Weather Container) matching uploaded 11111.png -->
+  <path
+    d="M 250 0 H 537 V 109 H 250 Q 248 109 248 107 V 2 Q 248 0 250 0 Z"
+    fill="#020480"
+  />
+</svg>

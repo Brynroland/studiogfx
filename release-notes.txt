@@ -1,0 +1,7 @@
+Studio GFX 0.0.5 update
+
+- Added the News Lower 2 Lines template to the broadcast template library and default preset list.
+- Added a single Headline and Description input pair for this template in rundown settings.
+- Removed the Location / Segment strap and background from this template and its rundown settings.
+- Hid story rotation, additional story-line, and segment controls for this two-line template.
+- Preserved the existing News Lower template, including its location segment and story rotation controls.

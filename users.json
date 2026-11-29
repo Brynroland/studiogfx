@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "displayName": "Master Administrator",
+      "role": "admin",
+      "permissions": [
+        "playout",
+        "editRundown",
+        "dataHub",
+        "output",
+        "designer",
+        "manageTemplates"
+      ],
+      "salt": "dfff8afe1520b8913e935779ccffca2c",
+      "hash": "969e6f6536da4a4c33ea6bf35c13a4f59c49b68309ddcfe3172d6ba69ef2c69333bc46f9634a7b67c15c250c4446e297f7b8a5931b584163b85d8dd4d042f31f",
+      "createdAt": 1791975081476,
+      "isMaster": true,
+      "mustChangePassword": true
+    }
+  ]
+}
